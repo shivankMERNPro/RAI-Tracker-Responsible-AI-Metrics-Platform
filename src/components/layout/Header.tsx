@@ -12,7 +12,7 @@ interface HeaderProps {
 }
 
 export function Header({ onMenuToggle }: HeaderProps) {
-  const { searchQuery, setSearchQuery } = useMetrics();
+  const { searchQuery, setSearchQuery, activeAlertsCount } = useMetrics();
   const [localQuery, setLocalQuery] = React.useState(searchQuery);
 
   React.useEffect(() => {
@@ -48,7 +48,16 @@ export function Header({ onMenuToggle }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-2 md:gap-4">
-        {/* Notifications removed as per request */}
+        <Link 
+          href="/alerts"
+          className="relative p-2 text-zinc-400 hover:text-indigo-600 dark:text-zinc-500 dark:hover:text-indigo-400 transition-all duration-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 rounded-xl group"
+          aria-label="View Alerts"
+        >
+          <Bell className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+          {activeAlertsCount > 0 && (
+            <span className="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-rose-500 border-2 border-white dark:border-zinc-950 rounded-full shadow-[0_0_12px_rgba(244,63,94,0.5)] animate-pulse" />
+          )}
+        </Link>
       </div>
     </header>
   );

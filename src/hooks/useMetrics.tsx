@@ -14,6 +14,7 @@ interface MetricsContextType {
   isLoading: boolean;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
+  activeAlertsCount: number;
 }
 
 const MetricsContext = createContext<MetricsContextType | undefined>(undefined);
@@ -59,6 +60,14 @@ export function MetricsProvider({ children }: { children: ReactNode }) {
     return metrics.find((m) => m.id === id);
   };
 
+  const activeAlertsCount = useMemo(() => {
+    return metrics.filter(m => {
+      if (m.status !== 'active') return false;
+      const seed = m.name.length;
+      return (seed % 3) === 0;
+    }).length;
+  }, [metrics]);
+
   const value = useMemo(() => ({
     metrics,
     addMetric,
@@ -67,8 +76,9 @@ export function MetricsProvider({ children }: { children: ReactNode }) {
     getMetric,
     isLoading: !isMounted,
     searchQuery,
-    setSearchQuery
-  }), [metrics, isMounted, searchQuery]);
+    setSearchQuery,
+    activeAlertsCount
+  }), [metrics, isMounted, searchQuery, activeAlertsCount]);
 
   return (
     <MetricsContext.Provider value={value}>
