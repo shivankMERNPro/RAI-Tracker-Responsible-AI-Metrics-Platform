@@ -6,7 +6,8 @@ import { ProfileSettings } from '@/components/settings/ProfileSettings';
 import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
 import { SettingsSidebar } from '@/components/settings/SettingsSidebar';
 import { useProfile, UserProfile } from '@/hooks/useProfile';
-import { sanitizeInput, validateSafeInput, isValidEmail } from '@/lib/security';
+import { sanitizeInput } from '@/lib/security';
+import { validateProfile } from '@/lib/validation';
 import { Settings, Check, AlertTriangle } from 'lucide-react';
 
 export default function SettingsModule() {
@@ -46,22 +47,11 @@ export default function SettingsModule() {
 
   const handleSaveAll = () => {
     // Security & Presence validation
-    const errors: string[] = [];
-    
-    if (!draft.name?.trim()) errors.push('Full Name is required and cannot be empty.');
-    else {
-      const securityError = validateSafeInput(draft.name, 'Name');
-      if (securityError) errors.push(securityError);
-    }
-    
-    if (!draft.email?.trim()) errors.push('Email Address is required.');
-    else if (!isValidEmail(draft.email)) errors.push('Please enter a valid business email address.');
-    
-    if (!draft.jobTitle?.trim()) errors.push('Job Title is required.');
-    else {
-      const securityError = validateSafeInput(draft.jobTitle, 'Job Title');
-      if (securityError) errors.push(securityError);
-    }
+    const errors = validateProfile({
+      name: draft.name || '',
+      email: draft.email || '',
+      jobTitle: draft.jobTitle || '',
+    });
 
     if (errors.length > 0) {
       setSecurityErrors(errors);
