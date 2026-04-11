@@ -14,8 +14,7 @@ export function sanitizeInput(value: string): string {
   return value
     .replace(/<script\b[^>]*>([\s\S]*?)<\/script>/gim, '') // Remove <script> tags
     .replace(/on\w+="[^"]*"/gim, '') // Remove inline event handlers like onclick
-    .replace(/javascript:[^"]*/gim, '') // Remove javascript: URIs
-    .trim();
+    .replace(/javascript:[^"]*/gim, ''); // Remove javascript: URIs
 }
 
 /**

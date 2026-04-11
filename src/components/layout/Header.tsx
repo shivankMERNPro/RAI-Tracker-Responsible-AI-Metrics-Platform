@@ -41,7 +41,7 @@ export function Header({ onMenuToggle }: HeaderProps) {
             placeholder="Search registry..." 
             className="pl-9 h-10 bg-zinc-100/50 dark:bg-zinc-900/50 border-none transition-all focus-visible:ring-2 focus-visible:ring-indigo-500/20 text-sm md:text-base font-medium rounded-xl"
             value={localQuery}
-            onChange={(e) => setLocalQuery(sanitizeInput(e.target.value))}
+            onChange={(e) => setLocalQuery(e.target.value)}
             aria-label="Search AI metrics by name or category"
           />
         </div>
