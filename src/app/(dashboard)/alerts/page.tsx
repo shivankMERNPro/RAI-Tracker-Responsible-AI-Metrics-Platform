@@ -38,8 +38,10 @@ export default function AlertsModule() {
   const criticalCount = activeAlerts.filter(a => a.severity === 'critical').length;
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <AlertHeader isMuted={isMuted} setIsMuted={setIsMuted} />
+    <div className="space-y-8 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="lg:sticky lg:-top-8 lg:z-30 lg:bg-[#FAFAFA]/80 dark:lg:bg-[#09090B]/80 lg:backdrop-blur-md lg:-mx-8 lg:px-8 lg:pt-2 lg:pb-6 transition-all border-b border-zinc-200 dark:border-zinc-800">
+        <AlertHeader isMuted={isMuted} setIsMuted={setIsMuted} />
+      </div>
 
       <AlertStats 
         totalAlerts={activeAlerts.length} 

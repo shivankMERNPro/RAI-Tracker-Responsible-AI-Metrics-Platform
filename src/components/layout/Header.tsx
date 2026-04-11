@@ -34,24 +34,20 @@ export function Header({ onMenuToggle }: HeaderProps) {
         </button>
         
         <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-indigo-500 transition-colors" />
           <Input 
             type="search" 
-            placeholder="Search metrics..." 
-            className="pl-9 h-10 bg-zinc-100/50 dark:bg-zinc-900/50 border-none transition-all focus-visible:ring-1 text-sm md:text-base"
+            placeholder="Search registry..." 
+            className="pl-9 h-10 bg-zinc-100/50 dark:bg-zinc-900/50 border-none transition-all focus-visible:ring-2 focus-visible:ring-indigo-500/20 text-sm md:text-base font-medium rounded-xl"
             value={localQuery}
             onChange={(e) => setLocalQuery(e.target.value)}
+            aria-label="Search AI metrics by name or category"
           />
         </div>
       </div>
 
       <div className="flex items-center gap-2 md:gap-4">
-        <Link href="/alerts">
-          <button className="relative p-2.5 text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl">
-            <Bell className="w-5 h-5" />
-            <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-white dark:border-zinc-950"></span>
-          </button>
-        </Link>
+        {/* Notifications removed as per request */}
       </div>
     </header>
   );

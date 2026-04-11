@@ -5,7 +5,7 @@ import { MetricGrid } from '@/components/metrics/MetricGrid';
 import { FilterSidebar } from '@/components/metrics/FilterSidebar';
 import { useMetrics } from '@/hooks/useMetrics';
 import { Button } from '@/components/ui/Button';
-import { PlusCircle, SlidersHorizontal, X } from 'lucide-react';
+import { PlusCircle, SlidersHorizontal, X, Grid3X3 } from 'lucide-react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -59,28 +59,35 @@ export default function MetricsLibraryPage() {
 
   return (
     <div className="flex flex-col h-full animate-in fade-in duration-500 px-4 md:px-0">
-      {/* Header Section */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mb-1">Metrics Library</h1>
-          <p className="text-zinc-500 dark:text-zinc-400 text-sm md:text-base">View and manage all Responsible AI metrics across your organization.</p>
-        </div>
-        <div className="flex gap-2">
-          <Button 
-            variant="outline" 
-            className="lg:hidden gap-2 h-10 px-4"
-            onClick={() => setShowMobileFilters(true)}
-          >
-            <SlidersHorizontal className="w-4 h-4" />
-            Filters
-          </Button>
-          <Link href="/metrics/new" className="flex-1 sm:flex-none">
-            <Button variant="primary" className="gap-2 w-full h-10 px-4">
-              <PlusCircle className="w-4 h-4" />
-              <span className="hidden xs:inline">Create Metric</span>
-              <span className="xs:hidden">New</span>
+      {/* Header Section - Sticky on Web */}
+      <div className="lg:sticky lg:-top-8 lg:z-30 lg:bg-[#FAFAFA]/80 dark:lg:bg-[#09090B]/80 lg:backdrop-blur-md lg:-mx-8 lg:px-8 lg:pt-2 lg:pb-6 mb-8 transition-all">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl">
+                <Grid3X3 className="w-6 h-6 md:w-8 md:h-8" />
+              </div>
+              <h1 className="text-3xl md:text-5xl font-black tracking-tighter text-zinc-900 dark:text-white uppercase">Metric <span className="text-indigo-600 dark:text-indigo-400">Library</span></h1>
+            </div>
+            <p className="text-zinc-500 dark:text-zinc-400 text-sm md:text-lg font-medium">Holistic governance and tracking for RAI models.</p>
+          </div>
+          <div className="flex gap-2">
+            <Button 
+              variant="outline" 
+              className="lg:hidden gap-2 h-10 px-4"
+              onClick={() => setShowMobileFilters(true)}
+            >
+              <SlidersHorizontal className="w-4 h-4" />
+              Filters
             </Button>
-          </Link>
+            <Link href="/metrics/new" className="flex-1 sm:flex-none">
+              <Button variant="primary" className="gap-2 w-full h-10 px-4">
+                <PlusCircle className="w-4 h-4" />
+                <span className="hidden xs:inline">Create Metric</span>
+                <span className="xs:hidden">New</span>
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -126,6 +133,7 @@ export default function MetricsLibraryPage() {
                   <button 
                     onClick={() => setShowMobileFilters(false)}
                     className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors"
+                    aria-label="Close filters"
                   >
                     <X className="w-5 h-5 text-zinc-500" />
                   </button>

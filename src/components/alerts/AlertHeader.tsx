@@ -12,14 +12,16 @@ interface AlertHeaderProps {
 export function AlertHeader({ isMuted, setIsMuted }: AlertHeaderProps) {
   return (
     <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-6 border-b border-zinc-200 dark:border-zinc-800">
-      <div>
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white mb-2 tracking-tight flex items-center gap-3">
+      <div className="flex-1">
+        <div className="flex items-center gap-3 mb-2">
           <div className="p-2 bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-xl">
-            <ShieldAlert className="w-6 h-6" />
+            <ShieldAlert className="w-6 h-6 md:w-8 md:h-8" />
           </div>
-          Active Alerts & Monitoring
-        </h1>
-        <p className="text-zinc-500 max-w-2xl text-lg">
+          <h1 className="text-3xl md:text-5xl font-black text-rose-900 dark:text-white tracking-tighter flex items-center gap-3 uppercase">
+            Active Alerts <span className="text-rose-600 dark:text-rose-400">& Monitoring</span>
+          </h1>
+        </div>
+        <p className="text-zinc-500 max-w-2xl text-sm md:text-lg font-medium leading-relaxed">
           Central hub for reviewing variance thresholds, active escalations, and system boundaries across all AI models.
         </p>
       </div>

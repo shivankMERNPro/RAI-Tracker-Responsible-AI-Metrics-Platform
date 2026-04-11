@@ -68,12 +68,14 @@ export default function GlobalReportsModule() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 md:space-y-8 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <ReportHeader 
-        showFilters={showFilters} 
-        setShowFilters={setShowFilters} 
-        onExport={handleExportCSV} 
-      />
+    <div className="space-y-6 md:space-y-8 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="lg:sticky lg:-top-8 lg:z-30 lg:bg-[#FAFAFA]/80 dark:lg:bg-[#09090B]/80 lg:backdrop-blur-md lg:-mx-8 lg:px-8 lg:pt-2 lg:pb-6 transition-all">
+        <ReportHeader 
+          showFilters={showFilters} 
+          setShowFilters={setShowFilters} 
+          onExport={handleExportCSV} 
+        />
+      </div>
 
       {/* Floating Filter Button (Mobile only) */}
       <button

@@ -9,7 +9,7 @@ import { WizardStep4 } from './WizardStep4';
 import { Button } from '../ui/Button';
 import { useMetrics } from '@/hooks/useMetrics';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, Sparkles, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Sparkles, ArrowRight, Settings } from 'lucide-react';
 import { Metric } from '@/types/metric';
 
 export function MetricWizard({ initialData, metricId }: { initialData?: Partial<Metric>, metricId?: string }) {
@@ -92,14 +92,19 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
   ];
 
   return (
-    <div className="max-w-5xl mx-auto w-full pb-32 px-4 md:px-0">
+    <div className="w-full pb-32 px-4 md:px-0">
       {/* Header and Stepper Row */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-black text-zinc-900 dark:text-white mb-2 tracking-tight">
-            {metricId ? 'Edit Metric Registry' : 'Metric Configuration'}
-          </h1>
-          <p className="text-zinc-500 font-medium">Step {currentStep} of 4: <span className="text-indigo-600 dark:text-indigo-400 font-bold">{steps[currentStep-1].title}</span></p>
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6 border-b border-zinc-200 dark:border-zinc-800 pb-6">
+        <div className="flex-1">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="p-2 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl">
+              <Settings className="w-6 h-6" />
+            </div>
+            <h1 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase whitespace-nowrap">
+              Metric <span className="text-indigo-600 dark:text-indigo-400">Configuration</span>
+            </h1>
+          </div>
+          <p className="text-zinc-500 font-medium text-sm md:text-lg">Step {currentStep} of 4: <span className="text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-wider">{steps[currentStep-1].title}</span></p>
         </div>
 
         {/* Dash Stepper */}

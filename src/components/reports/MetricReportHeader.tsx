@@ -20,6 +20,7 @@ export function MetricReportHeader({ metric, onExportCSV }: MetricReportHeaderPr
         <button 
           onClick={() => router.back()} 
           className="group flex items-center gap-2 mb-6 text-zinc-500 hover:text-indigo-600 transition-all font-bold text-sm"
+          aria-label="Go back to the metrics registry"
         >
           <div className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-500/10 transition-colors">
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
@@ -44,6 +45,7 @@ export function MetricReportHeader({ metric, onExportCSV }: MetricReportHeaderPr
           variant="outline" 
           className="flex-1 lg:flex-none gap-2 bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 h-12 md:h-14 rounded-2xl px-5 font-black text-xs uppercase tracking-widest shadow-sm hover:shadow-md transition-all active:scale-95"
           onClick={onExportCSV}
+          aria-label="Export report data as CSV"
         >
           <FileText className="w-4 h-4 text-zinc-400" /> Export CSV
         </Button>
@@ -51,6 +53,7 @@ export function MetricReportHeader({ metric, onExportCSV }: MetricReportHeaderPr
           variant="primary" 
           className="flex-1 lg:flex-none gap-2 h-12 md:h-14 rounded-2xl px-6 md:px-8 font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-600/20 active:scale-95"
           onClick={() => window.print()}
+          aria-label="Download the full report analysis as a PDF"
         >
           <Download className="w-4 h-4" /> Finalize PDF
         </Button>

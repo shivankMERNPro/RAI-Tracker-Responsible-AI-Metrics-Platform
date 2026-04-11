@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { User, Bell, Monitor, LucideIcon } from 'lucide-react';
+import { User, Monitor, LucideIcon } from 'lucide-react';
 
 interface Tab {
   id: string;
@@ -17,7 +17,6 @@ interface SettingsSidebarProps {
 const TABS: Tab[] = [
   { id: 'profile', icon: User, label: 'Profile' },
   { id: 'appearance', icon: Monitor, label: 'Appearance' },
-  { id: 'notifications', icon: Bell, label: 'Notifications' },
 ];
 
 export function SettingsSidebar({ activeTab, setActiveTab }: SettingsSidebarProps) {

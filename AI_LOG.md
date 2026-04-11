@@ -176,10 +176,33 @@ div.relative        div.relative.w-5.h-5
 | State management architecture | Medium | High |
 | CSS peer selector logic | Generated (broken) | Complete structural fix |
 | Type safety | Low | Significant |
+| Edge case handling | Minimal | Extensive |### 11. Mobile-First Responsive Overhaul (Reports & Metrics)
+
+**Used AI for:** Generating responsive grid classes (`md:`, `lg:`) and the mobile hamburger/sliding sidebar drawer.
+
+**What was accepted:** The initial `framer-motion` drawer transition logic and basics of the `md:grid-cols-2` column switching.
+
+**What I changed:**
+- **Fixed Layout Architecture**: AI generated a scrollable body on mobile which caused page headers to disappear. **Redesigned the entire root layout** to use a viewport-locked container (`h-screen overflow-hidden`) with independent scroll areas for the Sidebar and Main Content, providing a "native app" feel.
+- **Sticky Actions Footer**: In the Metric Wizard, the action buttons (Next/Back) were floating in the middle of long forms on mobile. **Manually implemented a fixed bottom footer** with dynamic sidebar-aware offsets (`lg:left-64`) to ensure buttons are always accessible but don't overlap the sidebar on desktop.
+- **Hover Tooltips (Accessibility & Hydration)**: AI generated tooltips using `div` inside `p` tags which caused React hydration errors. **Corrected HTML semantics** while adding `AnimatePresence` for smooth interaction. Added `role="tooltip"` for screen reader compatibility.
+- **Filter Experience**: AI provided a simple toggle. **Implemented a sliding drawer with backdrop logic** and "Apply Filters" locking to improve UX on small touch targets.
+
+---
+
+## Summary Assessment
+
+| Area | AI Contribution | Manual Correction Required |
+|---|---|---|
+| Visual UI scaffolding | High | Low |
+| State management architecture | Medium | High |
+| CSS peer selector logic | Generated (broken) | Complete structural fix |
+| Type safety | Low | Significant |
 | Edge case handling | Minimal | Extensive |
 | Performance (useMemo, debounce) | Partial | Dependency array fixes |
 | Bug detection | None | All critical bugs found manually |
+| Mobile Layout Consistency | High | Medium (Fixed positioning edge cases) |
 
-**Total AI-generated code accepted as-is:** ~60%  
-**Modified before acceptance:** ~30%  
+**Total AI-generated code accepted as-is:** ~55%  
+**Modified before acceptance:** ~35%  
 **Rejected and rewritten from scratch:** ~10%
