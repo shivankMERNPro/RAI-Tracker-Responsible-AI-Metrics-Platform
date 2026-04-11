@@ -52,20 +52,31 @@ Built for enterprise compliance, RAIT implements a **Zero-Trust Input Layer**:
 src/
 ├── app/
 │   ├── (dashboard)/        # State-persistent layout boundaries
-│   │   ├── metrics/        # RESTful dynamic routing; preserves state via provider hydration
-│   │   ├── reports/        # Analytical aggregations with BLOB-based JSON-to-CSV logic
-│   │   └── alerts/         # Escalation protocols using derived array-mapping and mute-filters
+│   │   ├── alerts/         # Mission-control alert protocols and escalation
+│   │   ├── metrics/        # RESTful dynamic routing for model deep-dives
+│   │   ├── reports/        # Analytical aggregations and export endpoints
+│   │   ├── settings/       # Master configuration mapping and tokens
+│   │   ├── layout.tsx      # Sidebar/Header viewport locking shell
+│   │   └── page.tsx        # Metric Library entry point
+│   ├── globals.css         # Universal Tailwind v4 directives & root logic
+│   └── layout.tsx          # Absolute entrypoint wrapper isolating providers
 ├── components/
-│   ├── layout/             # Master structural modules (Isolated Scroll Bars, Glass Headers)
-│   ├── metrics/            # Complex analytical widgets (Wizards with Controlled State, Indicators)
-│   └── ui/                 # Atomic 디자인 primitives; customized for a premium interaction model
+│   ├── alerts/             # Specialized incident log & stats modules
+│   ├── layout/             # Master structural modules (Sticky Headers, Sidebar)
+│   ├── metrics/            # Analytical widgets (Wizards, Indicators, Grids)
+│   ├── reports/            # Deep-dive analysis & PDF generation modules
+│   ├── settings/           # Profile & Appearance configuration panels
+│   └── ui/                 # Atomic design primitives (Buttons, Badges)
+├── hooks/
+│   ├── useMetrics.tsx      # The central data registry (Core State)
+│   ├── useProfile.tsx      # Identity Management with Base64 Persistence
+│   └── useLocalStorage.ts  # Hydration-safe browser storage hook
 ├── lib/
-│   ├── security.ts         # High-fidelity Sanitization & Regex Validation Registry
-│   ├── mockData.ts         # Distributed simulation layer for ModelOps data
-│   └── utils.ts            # Mathematical range normalization & temporal formatting
-└── hooks/
-    ├── useMetrics.tsx      # Central Registry Context (The Intelligence Layer)
-    └── useProfile.tsx      # Identity Management with Base64 Avatar Persistence
+│   ├── security.ts         # Centralized XSS Defense & Validation Logic
+│   ├── mockData.ts         # High-fidelity data simulation layers
+│   └── utils.ts            # Mathematical formatting & bounding utilities
+└── types/
+    └── metric.ts           # Strict TypeScript interface definitions
 ```
 
 ---
