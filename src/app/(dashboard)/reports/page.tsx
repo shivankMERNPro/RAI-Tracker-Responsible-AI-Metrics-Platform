@@ -3,12 +3,13 @@
 import * as React from 'react';
 import { useMetrics } from '@/hooks/useMetrics';
 import { Button } from '@/components/ui/Button';
-import { Filter } from 'lucide-react';
+import { Filter, SlidersHorizontal } from 'lucide-react';
 import { FilterSidebar } from '@/components/metrics/FilterSidebar';
 import { ReportHeader } from '@/components/reports/ReportHeader';
 import { ReportSummaryStats } from '@/components/reports/ReportSummaryStats';
 import { AuditSection } from '@/components/reports/AuditSection';
 import { ReportMetricGrid } from '@/components/reports/ReportMetricGrid';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const ALL_CATEGORIES = ['Fairness', 'Transparency', 'Safety', 'Privacy', 'Accountability', 'Robustness'];
 const ALL_STATUSES = ['active', 'draft', 'archived'];
@@ -67,62 +68,78 @@ export default function GlobalReportsModule() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="max-w-6xl mx-auto space-y-6 md:space-y-8 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <ReportHeader 
         showFilters={showFilters} 
         setShowFilters={setShowFilters} 
         onExport={handleExportCSV} 
       />
 
-      {/* Right Sliding Drawer */}
-      {showFilters && (
-        <div className="fixed inset-0 z-50 flex justify-end print:hidden">
-          <div 
-            className="absolute inset-0 bg-zinc-900/20 dark:bg-black/40 backdrop-blur-sm animate-in fade-in duration-300 cursor-pointer"
-            onClick={() => setShowFilters(false)}
-          />
-          <div className="relative w-full max-w-md h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
-            <div className="flex items-center justify-between p-6 border-b border-zinc-200 dark:border-zinc-800">
-              <h2 className="font-bold text-xl text-zinc-900 dark:text-white flex items-center gap-2">
-                <Filter className="w-5 h-5 text-indigo-600 dark:text-indigo-400" /> Filter Criteria
-              </h2>
-              <button 
-                onClick={() => setShowFilters(false)}
-                className="p-2 -mr-2 text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 bg-transparent hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-xl transition-colors"
-                aria-label="Close filters"
-              >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-            
-            <div className="p-6 overflow-y-auto flex-1">
-               <FilterSidebar
-                categories={ALL_CATEGORIES as any}
-                statuses={ALL_STATUSES as any}
-                selectedCategories={selectedCategories}
-                selectedStatuses={selectedStatuses}
-                onCategoryChange={toggleCategory}
-                onStatusChange={toggleStatus}
-              />
-            </div>
-            
-            <div className="p-6 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
-              <Button variant="primary" className="w-full h-12 rounded-xl font-bold" onClick={() => setShowFilters(false)}>
-                Show {filteredMetrics.length} Results
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Floating Filter Button (Mobile only) */}
+      <button
+        onClick={() => setShowFilters(true)}
+        className="md:hidden fixed bottom-6 right-6 z-40 bg-indigo-600 text-white p-4 rounded-full shadow-[0_8px_30px_rgb(79,70,229,0.3)] hover:scale-110 active:scale-95 transition-all"
+      >
+        <SlidersHorizontal className="w-6 h-6" />
+      </button>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      {/* Mobile/Desktop Filter Drawer */}
+      <AnimatePresence>
+        {showFilters && (
+          <div className="fixed inset-0 z-[100] flex justify-end">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setShowFilters(false)}
+            />
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="relative w-full max-w-sm h-full bg-white dark:bg-zinc-950 shadow-2xl flex flex-col"
+            >
+              <div className="flex items-center justify-between p-6 border-b border-zinc-100 dark:border-zinc-800">
+                <h2 className="font-black text-xl text-zinc-900 dark:text-white uppercase tracking-tighter">Report Filters</h2>
+                <button 
+                  onClick={() => setShowFilters(false)}
+                  className="p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl transition-colors"
+                >
+                  <Filter className="w-5 h-5 text-indigo-600" />
+                </button>
+              </div>
+              
+              <div className="p-6 overflow-y-auto flex-1">
+                 <FilterSidebar
+                  categories={ALL_CATEGORIES as any}
+                  statuses={ALL_STATUSES as any}
+                  selectedCategories={selectedCategories}
+                  selectedStatuses={selectedStatuses}
+                  onCategoryChange={toggleCategory}
+                  onStatusChange={toggleStatus}
+                />
+              </div>
+              
+              <div className="p-6 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
+                <Button variant="primary" className="w-full h-14 rounded-2xl font-black text-sm uppercase tracking-widest shadow-lg shadow-indigo-600/20" onClick={() => setShowFilters(false)}>
+                  Apply Filters
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         <ReportSummaryStats 
           totalMetrics={filteredMetrics.length} 
           activeTrackers={filteredMetrics.filter(m => m.status === 'active').length} 
         />
-        <AuditSection />
+        <div className="md:col-span-2">
+          <AuditSection />
+        </div>
       </div>
 
       <ReportMetricGrid metrics={filteredMetrics} />
