@@ -5,8 +5,9 @@ import { MetricGrid } from '@/components/metrics/MetricGrid';
 import { FilterSidebar } from '@/components/metrics/FilterSidebar';
 import { useMetrics } from '@/hooks/useMetrics';
 import { Button } from '@/components/ui/Button';
-import { PlusCircle, SlidersHorizontal } from 'lucide-react';
+import { PlusCircle, SlidersHorizontal, X } from 'lucide-react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const ALL_CATEGORIES = ['Fairness', 'Transparency', 'Safety', 'Privacy', 'Accountability', 'Robustness'];
 const ALL_STATUSES = ['active', 'draft', 'archived'];
@@ -15,7 +16,8 @@ export default function MetricsLibraryPage() {
   const { metrics, isLoading, searchQuery } = useMetrics();
   
   const [selectedCategories, setSelectedCategories] = React.useState<string[]>([]);
-  const [selectedStatuses, setSelectedStatuses] = React.useState<string[]>(['active', 'draft']); // Default hide archived
+  const [selectedStatuses, setSelectedStatuses] = React.useState<string[]>(['active', 'draft']); 
+  const [showMobileFilters, setShowMobileFilters] = React.useState(false);
 
   const toggleCategory = (category: string) => {
     setSelectedCategories(prev => 
@@ -56,23 +58,36 @@ export default function MetricsLibraryPage() {
   }
 
   return (
-    <div className="flex flex-col h-full animate-in fade-in duration-500">
-      <div className="flex justify-between items-end mb-8">
+    <div className="flex flex-col h-full animate-in fade-in duration-500 px-4 md:px-0">
+      {/* Header Section */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mb-2">Metrics Library</h1>
-          <p className="text-zinc-500 dark:text-zinc-400">View and manage all Responsible AI metrics across your organization.</p>
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mb-1">Metrics Library</h1>
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm md:text-base">View and manage all Responsible AI metrics across your organization.</p>
         </div>
-        <Link href="/metrics/new">
-          <Button variant="primary" className="gap-2">
-            <PlusCircle className="w-4 h-4" />
-            Create Metric
+        <div className="flex gap-2">
+          <Button 
+            variant="outline" 
+            className="lg:hidden gap-2 h-10 px-4"
+            onClick={() => setShowMobileFilters(true)}
+          >
+            <SlidersHorizontal className="w-4 h-4" />
+            Filters
           </Button>
-        </Link>
+          <Link href="/metrics/new" className="flex-1 sm:flex-none">
+            <Button variant="primary" className="gap-2 w-full h-10 px-4">
+              <PlusCircle className="w-4 h-4" />
+              <span className="hidden xs:inline">Create Metric</span>
+              <span className="xs:hidden">New</span>
+            </Button>
+          </Link>
+        </div>
       </div>
 
-      <div className="flex flex-1 gap-8 items-start">
-        <div className="hidden lg:block sticky top-24">
-          <div className="flex items-center gap-2 mb-6 text-zinc-900 dark:text-white font-semibold">
+      <div className="flex flex-1 gap-8 items-start relative">
+        {/* Desktop Sidebar */}
+        <div className="hidden lg:block sticky top-24 w-64 shrink-0">
+          <div className="flex items-center gap-2 mb-6 text-zinc-900 dark:text-white font-bold">
             <SlidersHorizontal className="w-4 h-4" /> Filters
           </div>
           <FilterSidebar
@@ -85,9 +100,65 @@ export default function MetricsLibraryPage() {
           />
         </div>
 
-        <div className="flex-1">
-          <div className="mb-4 flex items-center justify-between text-sm text-zinc-500 font-medium">
-            <p>Showing {filteredMetrics.length} metrics</p>
+        {/* Mobile Filters Drawer */}
+        <AnimatePresence>
+          {showMobileFilters && (
+            <>
+              {/* Backdrop */}
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setShowMobileFilters(false)}
+                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] lg:hidden"
+              />
+              
+              {/* Drawer */}
+              <motion.div 
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+                className="fixed top-0 right-0 h-full w-[280px] sm:w-[350px] bg-white dark:bg-zinc-950 z-[101] shadow-2xl p-6 lg:hidden flex flex-col"
+              >
+                <div className="flex items-center justify-between mb-8">
+                  <h3 className="text-xl font-bold text-zinc-900 dark:text-white">Filters</h3>
+                  <button 
+                    onClick={() => setShowMobileFilters(false)}
+                    className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors"
+                  >
+                    <X className="w-5 h-5 text-zinc-500" />
+                  </button>
+                </div>
+                
+                <div className="flex-1 overflow-y-auto pr-2 -mr-2">
+                  <FilterSidebar
+                    categories={ALL_CATEGORIES as any}
+                    statuses={ALL_STATUSES as any}
+                    selectedCategories={selectedCategories}
+                    selectedStatuses={selectedStatuses}
+                    onCategoryChange={toggleCategory}
+                    onStatusChange={toggleStatus}
+                  />
+                </div>
+                
+                <div className="mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-800">
+                  <Button 
+                    variant="primary" 
+                    className="w-full h-11 rounded-xl font-bold"
+                    onClick={() => setShowMobileFilters(false)}
+                  >
+                    Show {filteredMetrics.length} Results
+                  </Button>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+
+        <div className="flex-1 w-full min-w-0">
+          <div className="mb-4 flex items-center justify-between text-sm text-zinc-500 font-semibold">
+            <p>Showing {filteredMetrics.length} active metrics</p>
           </div>
           <MetricGrid metrics={filteredMetrics} />
         </div>
