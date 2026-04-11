@@ -57,11 +57,14 @@ src/
 ├── app/ (dashboard)/       # State-persistent views & dynamic routing
 ├── components/
 │   ├── layout/             # Master structural modules (Sticky Headers, Sidebar)
-│   ├── metrics/            # Domain-specific analytical widgets
-│   └── ui/                 # Reusable atomic design primitives (Buttons, Badges)
-├── hooks/                  # Central Intelligence Layer (useMetrics, useProfile)
+│   ├── metrics/            # Analytical wizards and threshold indicators
+│   ├── reports/            # Compliance analysis and health banners
+│   ├── alerts/             # Incident logs and escalation stats
+│   ├── settings/           # Profile and system configuration panels
+│   └── ui/                 # Atomic design primitives (Buttons, Badges)
+├── hooks/                  # Central Intelligence (useMetrics, useProfile, useLocalStorage)
 ├── lib/                    # Security utilities, math formatting, and mock data
-└── types/                  # Strict Type Definitions
+└── types/                  # Strict TypeScript Interface Definitions
 ```
 
 ---
