@@ -11,7 +11,7 @@ import { useMetrics } from '@/hooks/useMetrics';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Sparkles, ArrowRight, Settings } from 'lucide-react';
 import { Metric } from '@/types/metric';
-import { validateSafeInput, isValidEmail, sanitizeInput } from '@/lib/security';
+import { validateMetric } from '@/lib/validation';
 
 export function MetricWizard({ initialData, metricId }: { initialData?: Partial<Metric>, metricId?: string }) {
   const router = useRouter();
@@ -32,40 +32,25 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
   }, []);
 
   const validateStep = (step: number) => {
+    const allErrors = validateMetric(data);
     const newErrors: Record<string, string> = {};
+
     if (step === 1) {
-      if (!data.name) newErrors.name = 'Name is required';
-      else {
-        const securityError = validateSafeInput(data.name, 'Metric Name');
-        if (securityError) newErrors.name = securityError;
-      }
-      if (!data.category) newErrors.category = 'Category is required';
+      if (allErrors.name) newErrors.name = allErrors.name;
+      if (allErrors.category) newErrors.category = allErrors.category;
     }
+
     if (step === 2) {
-      if (!data.dataSource) newErrors.dataSource = 'Data Source is required';
-      else {
-        const securityError = validateSafeInput(data.dataSource, 'Data Source');
-        if (securityError) newErrors.dataSource = securityError;
-      }
+      if (allErrors.dataSource) newErrors.dataSource = allErrors.dataSource;
       if (!data.frequency) newErrors.frequency = 'Frequency is required';
-      if (data.threshold?.min === undefined || String(data.threshold.min) === '') newErrors.min = 'Minimum threshold is required';
-      if (data.threshold?.target === undefined || String(data.threshold.target) === '') newErrors.target = 'Target threshold is required';
+      if (allErrors.min) newErrors.min = allErrors.min;
+      if (allErrors.target) newErrors.target = allErrors.target;
       if (!data.threshold?.unit) newErrors.unit = 'Unit is required';
     }
-    if (step === 3) {
-      if (!data.owner) newErrors.owner = 'Owner is required';
-      else {
-        const securityError = validateSafeInput(data.owner, 'Owner Name');
-        if (securityError) newErrors.owner = securityError;
-      }
 
-      // Email validation for recipients
-      if (data.alertConfig?.recipients) {
-        const invalidEmails = data.alertConfig.recipients.filter(email => !isValidEmail(email));
-        if (invalidEmails.length > 0) {
-          newErrors.recipients = 'One or more recipient emails are invalid.';
-        }
-      }
+    if (step === 3) {
+      if (allErrors.owner) newErrors.owner = allErrors.owner;
+      if (allErrors.recipients) newErrors.recipients = allErrors.recipients;
     }
 
     setErrors(newErrors);
@@ -142,8 +127,8 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
               <div
                 key={s.num}
                 className={`h-2 md:h-2.5 flex-1 md:w-16 rounded-full transition-all duration-500 ${s.num <= currentStep
-                    ? 'bg-indigo-600 dark:bg-indigo-500 shadow-sm shadow-indigo-600/20'
-                    : 'bg-zinc-200 dark:bg-zinc-800'
+                  ? 'bg-indigo-600 dark:bg-indigo-500 shadow-sm shadow-indigo-600/20'
+                  : 'bg-zinc-200 dark:bg-zinc-800'
                   }`}
               />
             ))}
