@@ -71,7 +71,13 @@ export default function SettingsModule() {
 
     setIsSaving(true);
     setTimeout(() => {
-      updateProfile(draft);
+      const cleanedProfile = {
+        ...draft,
+        name: draft.name?.trim() || '',
+        email: draft.email?.trim() || '',
+        jobTitle: draft.jobTitle?.trim() || '',
+      };
+      updateProfile(cleanedProfile);
       setIsSaving(false);
       setIsSaved(true);
       // ... rest of the logic

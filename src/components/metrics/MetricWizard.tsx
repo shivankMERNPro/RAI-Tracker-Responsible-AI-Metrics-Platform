@@ -16,7 +16,7 @@ import { validateSafeInput, isValidEmail, sanitizeInput } from '@/lib/security';
 export function MetricWizard({ initialData, metricId }: { initialData?: Partial<Metric>, metricId?: string }) {
   const router = useRouter();
   const { addMetric, updateMetric } = useMetrics();
-  
+
   const [currentStep, setCurrentStep] = React.useState(1);
   const [data, setData] = React.useState<Partial<Metric>>(initialData || {
     status: 'active',
@@ -26,18 +26,10 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
   const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [successPopup, setSuccessPopup] = React.useState<{ show: boolean; name: string; status: string }>({ show: false, name: '', status: '' });
 
-  const updateData = (updates: any) => {
-    const sanitizedUpdates: any = {};
-    for (const [key, value] of Object.entries(updates)) {
-      if (typeof value === 'string' && key !== 'id') {
-        sanitizedUpdates[key] = sanitizeInput(value);
-      } else {
-        sanitizedUpdates[key] = value;
-      }
-    }
-    setData((prev) => ({ ...prev, ...sanitizedUpdates }));
+  const updateData = React.useCallback((updates: any) => {
+    setData((prev) => ({ ...prev, ...updates }));
     setErrors({});
-  };
+  }, []);
 
   const validateStep = (step: number) => {
     const newErrors: Record<string, string> = {};
@@ -66,7 +58,7 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
         const securityError = validateSafeInput(data.owner, 'Owner Name');
         if (securityError) newErrors.owner = securityError;
       }
-      
+
       // Email validation for recipients
       if (data.alertConfig?.recipients) {
         const invalidEmails = data.alertConfig.recipients.filter(email => !isValidEmail(email));
@@ -75,7 +67,7 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
         }
       }
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -93,12 +85,19 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
   };
 
   const handleSubmit = (status: 'draft' | 'active') => {
-    let metricName = data.name || 'Metric';
+    const cleanedData = {
+      ...data,
+      name: data.name?.trim(),
+      description: data.description?.trim(),
+      dataSource: data.dataSource?.trim(),
+      owner: data.owner?.trim(),
+    };
+
     if (metricId) {
-      updateMetric(metricId, { ...data, status });
+      updateMetric(metricId, { ...cleanedData, status } as Partial<Metric>);
     } else {
       const newMetric: Metric = {
-        ...(data as any),
+        ...(cleanedData as any),
         status,
         id: `m-${Math.random().toString(36).substr(2, 9)}`,
         createdAt: new Date(),
@@ -106,7 +105,7 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
       };
       addMetric(newMetric);
     }
-    setSuccessPopup({ show: true, name: metricName, status });
+    setSuccessPopup({ show: true, name: cleanedData.name || 'Metric', status });
     setTimeout(() => {
       setSuccessPopup(p => ({ ...p, show: false }));
       setTimeout(() => router.push('/'), 400);
@@ -134,19 +133,18 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
                 Metric <span className="text-indigo-600 dark:text-indigo-400">Configuration</span>
               </h1>
             </div>
-            <p className="text-zinc-500 font-medium text-sm md:text-lg">Step {currentStep} of 4: <span className="text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-wider">{steps[currentStep-1].title}</span></p>
+            <p className="text-zinc-500 font-medium text-sm md:text-lg">Step {currentStep} of 4: <span className="text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-wider">{steps[currentStep - 1].title}</span></p>
           </div>
 
           {/* Dash Stepper */}
           <div className="flex items-center gap-1.5 md:gap-2 mb-2">
             {steps.map((s) => (
-              <div 
-                key={s.num} 
-                className={`h-2 md:h-2.5 flex-1 md:w-16 rounded-full transition-all duration-500 ${
-                  s.num <= currentStep 
-                    ? 'bg-indigo-600 dark:bg-indigo-500 shadow-sm shadow-indigo-600/20' 
+              <div
+                key={s.num}
+                className={`h-2 md:h-2.5 flex-1 md:w-16 rounded-full transition-all duration-500 ${s.num <= currentStep
+                    ? 'bg-indigo-600 dark:bg-indigo-500 shadow-sm shadow-indigo-600/20'
                     : 'bg-zinc-200 dark:bg-zinc-800'
-                }`}
+                  }`}
               />
             ))}
           </div>
@@ -175,29 +173,29 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
         <div className="max-w-5xl mx-auto w-full flex justify-between items-center gap-4">
           <div className="min-w-[80px]">
             {currentStep > 1 && (
-              <Button 
-                variant="ghost" 
-                onClick={handleBack} 
+              <Button
+                variant="ghost"
+                onClick={handleBack}
                 className="h-12 px-5 font-bold text-zinc-600 dark:text-zinc-300 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800"
               >
                 ← Back
               </Button>
             )}
           </div>
-          
+
           <div className="flex gap-3">
             {currentStep === 4 ? (
               <>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   onClick={() => handleSubmit('draft')}
                   className="h-12 px-4 md:px-8 font-bold rounded-xl text-indigo-600 dark:text-indigo-400 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm"
                 >
                   <span className="hidden xs:inline">Save as Draft</span>
                   <span className="xs:hidden">Draft</span>
                 </Button>
-                <Button 
-                  variant="primary" 
+                <Button
+                  variant="primary"
                   onClick={() => handleSubmit('active')}
                   className="h-12 px-6 md:px-10 font-black rounded-xl shadow-lg shadow-indigo-500/10"
                 >
@@ -205,14 +203,14 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
                 </Button>
               </>
             ) : (
-               <Button 
-                  variant="primary" 
-                  onClick={handleNext}
-                  className="h-12 px-6 md:px-10 font-black rounded-xl shadow-lg shadow-indigo-500/10 flex items-center gap-2 group"
-                >
-                  Continue
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-               </Button>
+              <Button
+                variant="primary"
+                onClick={handleNext}
+                className="h-12 px-6 md:px-10 font-black rounded-xl shadow-lg shadow-indigo-500/10 flex items-center gap-2 group"
+              >
+                Continue
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Button>
             )}
           </div>
         </div>
