@@ -101,12 +101,14 @@ export default function SettingsModule() {
       <div className="sticky -top-4 md:-top-8 z-30 bg-[#FAFAFA]/90 dark:bg-[#09090B]/90 backdrop-blur-md -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-6 mb-8 transition-all border-b border-zinc-200 dark:border-zinc-800">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white mb-2 tracking-tighter flex items-center gap-3 uppercase">
+            <div className="flex items-center gap-3 mb-2">
               <div className="p-2 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl">
                 <Settings className="w-6 h-6 md:w-8 md:h-8" />
               </div>
-              System <span className="text-indigo-600 dark:text-indigo-400">Settings</span>
-            </h1>
+              <h1 className="text-xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase leading-tight">
+                System <span className="text-indigo-600 dark:text-indigo-400">Settings</span>
+              </h1>
+            </div>
             <p className="text-zinc-500 max-w-2xl text-sm md:text-lg font-medium">Manage your account preferences, notification rules, and platform appearance.</p>
           </div>
           <div className="flex gap-3">

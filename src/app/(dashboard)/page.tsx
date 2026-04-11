@@ -67,7 +67,7 @@ export default function MetricsLibraryPage() {
               <div className="p-2 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl">
                 <Grid3X3 className="w-6 h-6 md:w-8 md:h-8" />
               </div>
-              <h1 className="text-3xl md:text-5xl font-black tracking-tighter text-zinc-900 dark:text-white uppercase">Metric <span className="text-indigo-600 dark:text-indigo-400">Library</span></h1>
+              <h1 className="text-xl md:text-5xl font-black tracking-tighter text-zinc-900 dark:text-white uppercase leading-tight">Metric <span className="text-indigo-600 dark:text-indigo-400">Library</span></h1>
             </div>
             <p className="text-zinc-500 dark:text-zinc-400 text-sm md:text-lg font-medium">Holistic governance and tracking for RAI models.</p>
           </div>

@@ -32,7 +32,7 @@ export function MetricReportHeader({ metric, onExportCSV }: MetricReportHeaderPr
              <ShieldCheck className="w-3 h-3" /> Certified Report
            </div>
         </div>
-        <h1 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white mb-2 tracking-tighter uppercase leading-none">
+        <h1 className="text-2xl md:text-5xl font-black text-zinc-900 dark:text-white mb-2 tracking-tighter uppercase leading-none">
           Deep <span className="text-indigo-600 dark:text-indigo-400">Analysis</span>
         </h1>
         <p className="text-zinc-500 font-medium text-base md:text-lg">

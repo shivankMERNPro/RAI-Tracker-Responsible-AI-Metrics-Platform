@@ -17,7 +17,7 @@ export function AlertHeader({ isMuted, setIsMuted }: AlertHeaderProps) {
           <div className="p-2 bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-xl">
             <ShieldAlert className="w-6 h-6 md:w-8 md:h-8" />
           </div>
-          <h1 className="text-3xl md:text-5xl font-black text-rose-900 dark:text-white tracking-tighter flex items-center gap-3 uppercase">
+          <h1 className="text-xl md:text-5xl font-black text-rose-900 dark:text-white tracking-tighter uppercase leading-tight">
             Active Alerts <span className="text-rose-600 dark:text-rose-400">& Monitoring</span>
           </h1>
         </div>

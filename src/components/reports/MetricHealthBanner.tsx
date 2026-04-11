@@ -41,7 +41,7 @@ export function MetricHealthBanner({ isHealthy, metric, variance }: MetricHealth
               {isHealthy ? 'Stability Verified' : 'Critical Deviation'}
             </p>
           </div>
-          <h2 className={`font-black text-2xl md:text-3xl mb-3 tracking-tighter uppercase leading-none ${
+          <h2 className={`font-black text-xl md:text-3xl mb-3 tracking-tighter uppercase leading-none ${
             isHealthy ? 'text-zinc-900 dark:text-emerald-50' : 'text-zinc-900 dark:text-rose-50'
           }`}>
             {isHealthy ? 'System operating at optimal bounds' : 'Threshold breach detected'}
