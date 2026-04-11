@@ -1,12 +1,13 @@
 'use client';
 
 import * as React from 'react';
-import { Settings, Check } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { useProfile } from '@/hooks/useProfile';
 import { ProfileSettings } from '@/components/settings/ProfileSettings';
 import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
 import { SettingsSidebar } from '@/components/settings/SettingsSidebar';
+import { useProfile, UserProfile } from '@/hooks/useProfile';
+import { sanitizeInput, validateSafeInput, isValidEmail } from '@/lib/security';
+import { Settings, Check, AlertTriangle } from 'lucide-react';
 
 export default function SettingsModule() {
   const { profile, updateProfile, initials } = useProfile();
@@ -27,14 +28,53 @@ export default function SettingsModule() {
 
   // Local draft of profile fields
   const [draft, setDraft] = React.useState({ ...profile });
+  const [securityErrors, setSecurityErrors] = React.useState<string[]>([]);
   React.useEffect(() => { setDraft({ ...profile }); }, [profile.name]);
 
+  const handleUpdateDraft = (updates: Partial<UserProfile>) => {
+    const sanitizedUpdates: any = {};
+    for (const [key, value] of Object.entries(updates)) {
+      if (typeof value === 'string' && key !== 'avatarDataUrl') {
+        sanitizedUpdates[key] = sanitizeInput(value);
+      } else {
+        sanitizedUpdates[key] = value;
+      }
+    }
+    setDraft(prev => ({ ...prev, ...sanitizedUpdates }));
+    setSecurityErrors([]);
+  };
+
   const handleSaveAll = () => {
+    // Security & Presence validation
+    const errors: string[] = [];
+    
+    if (!draft.name?.trim()) errors.push('Full Name is required and cannot be empty.');
+    else {
+      const securityError = validateSafeInput(draft.name, 'Name');
+      if (securityError) errors.push(securityError);
+    }
+    
+    if (!draft.email?.trim()) errors.push('Email Address is required.');
+    else if (!isValidEmail(draft.email)) errors.push('Please enter a valid business email address.');
+    
+    if (!draft.jobTitle?.trim()) errors.push('Job Title is required.');
+    else {
+      const securityError = validateSafeInput(draft.jobTitle, 'Job Title');
+      if (securityError) errors.push(securityError);
+    }
+
+    if (errors.length > 0) {
+      setSecurityErrors(errors);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     setIsSaving(true);
     setTimeout(() => {
       updateProfile(draft);
       setIsSaving(false);
       setIsSaved(true);
+      // ... rest of the logic
       
       if (theme === 'dark') {
         document.documentElement.classList.add('dark');
@@ -96,8 +136,20 @@ export default function SettingsModule() {
         <SettingsSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
         <div className="flex-1 min-w-0">
+          {securityErrors.length > 0 && (
+            <div className="mb-6 p-4 bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-500/20 rounded-2xl flex items-start gap-3 animate-in slide-in-from-top-2">
+              <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-rose-900 dark:text-rose-100 uppercase tracking-tight">Security Validation Failed</p>
+                <ul className="text-xs text-rose-600 dark:text-rose-400 font-medium list-disc list-inside">
+                  {securityErrors.map((err, i) => <li key={i}>{err}</li>)}
+                </ul>
+              </div>
+            </div>
+          )}
+
           {activeTab === 'profile' && (
-            <ProfileSettings draft={draft} setDraft={setDraft} initials={initials} />
+            <ProfileSettings draft={draft} initials={initials} onUpdate={handleUpdateDraft} />
           )}
 
           {activeTab === 'appearance' && (

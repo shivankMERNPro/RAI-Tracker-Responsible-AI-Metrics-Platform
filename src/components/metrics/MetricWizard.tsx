@@ -11,6 +11,7 @@ import { useMetrics } from '@/hooks/useMetrics';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Sparkles, ArrowRight, Settings } from 'lucide-react';
 import { Metric } from '@/types/metric';
+import { validateSafeInput, isValidEmail, sanitizeInput } from '@/lib/security';
 
 export function MetricWizard({ initialData, metricId }: { initialData?: Partial<Metric>, metricId?: string }) {
   const router = useRouter();
@@ -26,7 +27,15 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
   const [successPopup, setSuccessPopup] = React.useState<{ show: boolean; name: string; status: string }>({ show: false, name: '', status: '' });
 
   const updateData = (updates: any) => {
-    setData((prev) => ({ ...prev, ...updates }));
+    const sanitizedUpdates: any = {};
+    for (const [key, value] of Object.entries(updates)) {
+      if (typeof value === 'string' && key !== 'id') {
+        sanitizedUpdates[key] = sanitizeInput(value);
+      } else {
+        sanitizedUpdates[key] = value;
+      }
+    }
+    setData((prev) => ({ ...prev, ...sanitizedUpdates }));
     setErrors({});
   };
 
@@ -34,10 +43,18 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
     const newErrors: Record<string, string> = {};
     if (step === 1) {
       if (!data.name) newErrors.name = 'Name is required';
+      else {
+        const securityError = validateSafeInput(data.name, 'Metric Name');
+        if (securityError) newErrors.name = securityError;
+      }
       if (!data.category) newErrors.category = 'Category is required';
     }
     if (step === 2) {
       if (!data.dataSource) newErrors.dataSource = 'Data Source is required';
+      else {
+        const securityError = validateSafeInput(data.dataSource, 'Data Source');
+        if (securityError) newErrors.dataSource = securityError;
+      }
       if (!data.frequency) newErrors.frequency = 'Frequency is required';
       if (data.threshold?.min === undefined || String(data.threshold.min) === '') newErrors.min = 'Minimum threshold is required';
       if (data.threshold?.target === undefined || String(data.threshold.target) === '') newErrors.target = 'Target threshold is required';
@@ -45,6 +62,18 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
     }
     if (step === 3) {
       if (!data.owner) newErrors.owner = 'Owner is required';
+      else {
+        const securityError = validateSafeInput(data.owner, 'Owner Name');
+        if (securityError) newErrors.owner = securityError;
+      }
+      
+      // Email validation for recipients
+      if (data.alertConfig?.recipients) {
+        const invalidEmails = data.alertConfig.recipients.filter(email => !isValidEmail(email));
+        if (invalidEmails.length > 0) {
+          newErrors.recipients = 'One or more recipient emails are invalid.';
+        }
+      }
     }
     
     setErrors(newErrors);

@@ -7,14 +7,15 @@ import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { Upload } from 'lucide-react';
 import { UserProfile } from '@/hooks/useProfile';
+import { validateSafeInput } from '@/lib/security';
 
 interface ProfileSettingsProps {
   draft: UserProfile;
-  setDraft: React.Dispatch<React.SetStateAction<UserProfile>>;
   initials: string;
+  onUpdate: (updates: Partial<UserProfile>) => void;
 }
 
-export function ProfileSettings({ draft, setDraft, initials }: ProfileSettingsProps) {
+export function ProfileSettings({ draft, initials, onUpdate }: ProfileSettingsProps) {
   const avatarInputRef = React.useRef<HTMLInputElement>(null);
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -27,7 +28,7 @@ export function ProfileSettings({ draft, setDraft, initials }: ProfileSettingsPr
     const reader = new FileReader();
     reader.onload = (ev) => {
       const dataUrl = ev.target?.result as string;
-      setDraft(prev => ({ ...prev, avatarDataUrl: dataUrl }));
+      onUpdate({ avatarDataUrl: dataUrl });
     };
     reader.readAsDataURL(file);
   };
@@ -72,14 +73,14 @@ export function ProfileSettings({ draft, setDraft, initials }: ProfileSettingsPr
             <Label className="mb-1.5 block">Full Name</Label>
             <Input 
               value={draft.name} 
-              onChange={e => setDraft(p => ({ ...p, name: e.target.value }))} 
+              onChange={e => onUpdate({ name: e.target.value })} 
             />
           </div>
           <div>
             <Label className="mb-1.5 block">Email Address</Label>
             <Input 
               value={draft.email} 
-              onChange={e => setDraft(p => ({ ...p, email: e.target.value }))} 
+              onChange={e => onUpdate({ email: e.target.value })} 
               type="email" 
             />
           </div>
@@ -87,7 +88,7 @@ export function ProfileSettings({ draft, setDraft, initials }: ProfileSettingsPr
             <Label className="mb-1.5 block">Job Title</Label>
             <Input 
               value={draft.jobTitle} 
-              onChange={e => setDraft(p => ({ ...p, jobTitle: e.target.value }))} 
+              onChange={e => onUpdate({ jobTitle: e.target.value })} 
             />
           </div>
           <div>
@@ -95,7 +96,7 @@ export function ProfileSettings({ draft, setDraft, initials }: ProfileSettingsPr
             <select
               className="flex h-10 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 shadow-sm transition-all"
               value={draft.department}
-              onChange={e => setDraft(p => ({ ...p, department: e.target.value }))}
+              onChange={e => onUpdate({ department: e.target.value })}
             >
               <option>AI Governance</option>
               <option>Engineering</option>
