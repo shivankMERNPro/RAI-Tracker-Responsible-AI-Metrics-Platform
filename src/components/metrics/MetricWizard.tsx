@@ -93,32 +93,34 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
 
   return (
     <div className="w-full pb-32 px-4 md:px-0">
-      {/* Header and Stepper Row */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6 border-b border-zinc-200 dark:border-zinc-800 pb-6">
-        <div className="flex-1">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl">
-              <Settings className="w-6 h-6" />
+      {/* Header and Stepper Row - Sticky */}
+      <div className="sticky -top-4 md:-top-8 z-30 bg-[#FAFAFA]/90 dark:bg-[#09090B]/90 backdrop-blur-md -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-6 mb-8 transition-all border-b border-zinc-200 dark:border-zinc-800">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl">
+                <Settings className="w-6 h-6" />
+              </div>
+              <h1 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase whitespace-nowrap">
+                Metric <span className="text-indigo-600 dark:text-indigo-400">Configuration</span>
+              </h1>
             </div>
-            <h1 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase whitespace-nowrap">
-              Metric <span className="text-indigo-600 dark:text-indigo-400">Configuration</span>
-            </h1>
+            <p className="text-zinc-500 font-medium text-sm md:text-lg">Step {currentStep} of 4: <span className="text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-wider">{steps[currentStep-1].title}</span></p>
           </div>
-          <p className="text-zinc-500 font-medium text-sm md:text-lg">Step {currentStep} of 4: <span className="text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-wider">{steps[currentStep-1].title}</span></p>
-        </div>
 
-        {/* Dash Stepper */}
-        <div className="flex items-center gap-1.5 md:gap-2">
-          {steps.map((s) => (
-            <div 
-              key={s.num} 
-              className={`h-2 md:h-2.5 flex-1 md:w-16 rounded-full transition-all duration-500 ${
-                s.num <= currentStep 
-                  ? 'bg-indigo-600 dark:bg-indigo-500 shadow-sm shadow-indigo-600/20' 
-                  : 'bg-zinc-200 dark:bg-zinc-800'
-              }`}
-            />
-          ))}
+          {/* Dash Stepper */}
+          <div className="flex items-center gap-1.5 md:gap-2 mb-2">
+            {steps.map((s) => (
+              <div 
+                key={s.num} 
+                className={`h-2 md:h-2.5 flex-1 md:w-16 rounded-full transition-all duration-500 ${
+                  s.num <= currentStep 
+                    ? 'bg-indigo-600 dark:bg-indigo-500 shadow-sm shadow-indigo-600/20' 
+                    : 'bg-zinc-200 dark:bg-zinc-800'
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
 

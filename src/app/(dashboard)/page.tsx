@@ -5,7 +5,7 @@ import { MetricGrid } from '@/components/metrics/MetricGrid';
 import { FilterSidebar } from '@/components/metrics/FilterSidebar';
 import { useMetrics } from '@/hooks/useMetrics';
 import { Button } from '@/components/ui/Button';
-import { PlusCircle, SlidersHorizontal, X, Grid3X3 } from 'lucide-react';
+import { PlusCircle, SlidersHorizontal, X, Grid3X3, Check } from 'lucide-react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -59,8 +59,8 @@ export default function MetricsLibraryPage() {
 
   return (
     <div className="flex flex-col h-full animate-in fade-in duration-500 px-4 md:px-0">
-      {/* Header Section - Sticky on Web */}
-      <div className="lg:sticky lg:-top-8 lg:z-30 lg:bg-[#FAFAFA]/80 dark:lg:bg-[#09090B]/80 lg:backdrop-blur-md lg:-mx-8 lg:px-8 lg:pt-2 lg:pb-6 mb-8 transition-all">
+      {/* Header Section - Sticky */}
+      <div className="sticky -top-4 md:-top-8 z-30 bg-[#FAFAFA]/90 dark:bg-[#09090B]/90 backdrop-blur-md -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-6 mb-8 transition-all border-b border-zinc-200 dark:border-zinc-800">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-3 mb-2">
@@ -153,10 +153,10 @@ export default function MetricsLibraryPage() {
                 <div className="mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-800">
                   <Button 
                     variant="primary" 
-                    className="w-full h-11 rounded-xl font-bold"
+                    className="w-full h-12 rounded-xl font-black text-xs uppercase tracking-widest gap-2"
                     onClick={() => setShowMobileFilters(false)}
                   >
-                    Show {filteredMetrics.length} Results
+                    <Check className="w-4 h-4" /> Show {filteredMetrics.length} Results
                   </Button>
                 </div>
               </motion.div>

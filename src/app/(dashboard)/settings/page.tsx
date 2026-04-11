@@ -57,8 +57,8 @@ export default function SettingsModule() {
 
   return (
     <div className="pb-20 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      {/* Header Section - Sticky on Web */}
-      <div className="lg:sticky lg:-top-8 lg:z-30 lg:bg-[#FAFAFA]/80 dark:lg:bg-[#09090B]/80 lg:backdrop-blur-md lg:-mx-8 lg:px-8 lg:pt-2 lg:pb-6 mb-8 transition-all border-b border-zinc-200 dark:border-zinc-800">
+      {/* Header Section - Sticky */}
+      <div className="sticky -top-4 md:-top-8 z-30 bg-[#FAFAFA]/90 dark:bg-[#09090B]/90 backdrop-blur-md -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-6 mb-8 transition-all border-b border-zinc-200 dark:border-zinc-800">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white mb-2 tracking-tighter flex items-center gap-3 uppercase">

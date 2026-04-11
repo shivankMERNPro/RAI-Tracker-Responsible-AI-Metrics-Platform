@@ -39,7 +39,7 @@ export default function AlertsModule() {
 
   return (
     <div className="space-y-8 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="lg:sticky lg:-top-8 lg:z-30 lg:bg-[#FAFAFA]/80 dark:lg:bg-[#09090B]/80 lg:backdrop-blur-md lg:-mx-8 lg:px-8 lg:pt-2 lg:pb-6 transition-all border-b border-zinc-200 dark:border-zinc-800">
+      <div className="sticky -top-4 md:-top-8 z-30 bg-[#FAFAFA]/90 dark:bg-[#09090B]/90 backdrop-blur-md -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-6 mb-8 transition-all border-b border-zinc-200 dark:border-zinc-800">
         <AlertHeader isMuted={isMuted} setIsMuted={setIsMuted} />
       </div>
 

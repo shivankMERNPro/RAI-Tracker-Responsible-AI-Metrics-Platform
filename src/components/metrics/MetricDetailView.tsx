@@ -11,14 +11,15 @@ import { Button } from '../ui/Button';
 import { Label } from '../ui/Label';
 import { useRouter } from 'next/navigation';
 
-export function MetricDetailView({ metric }: { metric: Metric }) {
+export function MetricDetailView({ metric, hideHeader = false }: { metric: Metric, hideHeader?: boolean }) {
   const router = useRouter();
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 px-4 md:px-0">
-      {/* Header with Title and Actions */}
-      <div className="flex flex-col md:flex-row justify-between items-start gap-6">
-        <div className="flex-1 w-full min-w-0">
+    <div className="w-full space-y-6 px-4 md:px-0">
+      {/* Header with Title and Actions - Hidden if provided from parent */}
+      {!hideHeader && (
+        <div className="flex flex-col md:flex-row justify-between items-start gap-6">
+          <div className="flex-1 w-full min-w-0">
           <div className="flex flex-wrap gap-2 items-center mb-4">
             <Badge variant="primary" className="text-xs px-2.5 py-1 font-bold">{metric.category}</Badge>
             <Badge variant={metric.status === 'active' ? 'success' : metric.status === 'draft' ? 'warning' : 'default'} className="text-xs px-2.5 py-1 font-bold capitalize border-none">
@@ -53,6 +54,7 @@ export function MetricDetailView({ metric }: { metric: Metric }) {
           </Button>
         </div>
       </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div className="lg:col-span-2 space-y-6">

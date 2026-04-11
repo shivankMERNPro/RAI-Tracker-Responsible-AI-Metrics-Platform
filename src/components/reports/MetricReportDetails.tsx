@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Clock, ShieldAlert, Target, Info, Activity } from 'lucide-react';
+import { Clock, ShieldAlert, Target, Info, Activity, History, Download } from 'lucide-react';
 import { ThresholdIndicator } from '@/components/metrics/ThresholdIndicator';
 import { formatDate } from '@/lib/utils';
 import { Metric } from '@/types/metric';
@@ -96,8 +96,8 @@ export function MetricReportDetails({ metric }: MetricReportDetailsProps) {
             </div>
           ))}
 
-          <Button variant="ghost" className="w-full mt-4 h-12 rounded-xl text-zinc-400 hover:text-indigo-600 font-black text-xs uppercase tracking-[0.2em] transition-all">
-            Full Audit History Index →
+          <Button variant="ghost" className="w-full mt-4 h-12 rounded-xl text-zinc-400 hover:text-indigo-600 font-black text-xs uppercase tracking-[0.2em] transition-all gap-2">
+            <History className="w-4 h-4" /> Full Audit History Index →
           </Button>
         </div>
       </Card>

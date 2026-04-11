@@ -15,7 +15,7 @@ export function MetricReportHeader({ metric, onExportCSV }: MetricReportHeaderPr
   const router = useRouter();
 
   return (
-    <div className="flex flex-col lg:flex-row justify-between items-start mb-8 md:mb-12 gap-6 px-2 sm:px-0">
+    <div className="flex flex-col lg:flex-row justify-between items-start gap-6 px-2 sm:px-0">
       <div className="flex-1 w-full">
         <button 
           onClick={() => router.back()} 

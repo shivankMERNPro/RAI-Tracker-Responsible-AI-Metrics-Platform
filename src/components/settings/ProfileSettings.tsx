@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { Label } from '@/components/ui/Label';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
+import { Upload } from 'lucide-react';
 import { UserProfile } from '@/hooks/useProfile';
 
 interface ProfileSettingsProps {
@@ -58,7 +59,8 @@ export function ProfileSettings({ draft, setDraft, initials }: ProfileSettingsPr
               className="hidden"
               onChange={handleAvatarChange}
             />
-            <Button variant="outline" className="text-xs h-8" onClick={() => avatarInputRef.current?.click()}>
+            <Button variant="outline" className="text-xs h-9 rounded-xl gap-2 px-4" onClick={() => avatarInputRef.current?.click()}>
+              <Upload className="w-4 h-4" />
               Upload New Avatar
             </Button>
             <p className="text-xs text-zinc-500">JPG, GIF or PNG. 1MB max.</p>

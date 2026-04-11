@@ -4,6 +4,7 @@ import * as React from 'react';
 import { useMetrics } from '@/hooks/useMetrics';
 import { Button } from '@/components/ui/Button';
 import { useRouter } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
 import { MetricReportHeader } from '@/components/reports/MetricReportHeader';
 import { MetricHealthBanner } from '@/components/reports/MetricHealthBanner';
 import { MetricReportTrends } from '@/components/reports/MetricReportTrends';
@@ -37,7 +38,9 @@ export default function MetricReportPage({ params }: { params: Promise<{ id: str
         </div>
         <h2 className="text-3xl font-black text-zinc-900 dark:text-white mb-2 tracking-tight">Report Missing</h2>
         <p className="text-zinc-500 mb-8 max-w-sm">The specific metric analysis you are looking for does not exist in our active tracking registry.</p>
-        <Button variant="primary" className="h-12 rounded-xl px-8 font-bold" onClick={() => router.push('/')}>Return to Library</Button>
+        <Button variant="primary" className="h-12 rounded-xl px-8 font-bold gap-2" onClick={() => router.push('/')}>
+          <ArrowLeft className="w-4 h-4" /> Return to Library
+        </Button>
       </div>
     );
   }
@@ -78,8 +81,10 @@ export default function MetricReportPage({ params }: { params: Promise<{ id: str
   };
 
   return (
-    <div className="max-w-6xl mx-auto w-full pb-24 animate-in fade-in duration-700">
-      <MetricReportHeader metric={metric} onExportCSV={handleExportCSV} />
+    <div className="w-full pb-24 animate-in fade-in duration-700">
+      <div className="sticky -top-4 md:-top-8 z-30 bg-[#FAFAFA]/90 dark:bg-[#09090B]/90 backdrop-blur-md -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-6 mb-8 transition-all border-b border-zinc-200 dark:border-zinc-800">
+        <MetricReportHeader metric={metric} onExportCSV={handleExportCSV} />
+      </div>
 
       <MetricHealthBanner isHealthy={isHealthy} metric={metric} variance={variance} />
 

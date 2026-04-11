@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useMetrics } from '@/hooks/useMetrics';
 import { Button } from '@/components/ui/Button';
-import { Filter, SlidersHorizontal } from 'lucide-react';
+import { Filter, SlidersHorizontal, Check } from 'lucide-react';
 import { FilterSidebar } from '@/components/metrics/FilterSidebar';
 import { ReportHeader } from '@/components/reports/ReportHeader';
 import { ReportSummaryStats } from '@/components/reports/ReportSummaryStats';
@@ -69,7 +69,7 @@ export default function GlobalReportsModule() {
 
   return (
     <div className="space-y-6 md:space-y-8 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="lg:sticky lg:-top-8 lg:z-30 lg:bg-[#FAFAFA]/80 dark:lg:bg-[#09090B]/80 lg:backdrop-blur-md lg:-mx-8 lg:px-8 lg:pt-2 lg:pb-6 transition-all">
+      <div className="sticky -top-4 md:-top-8 z-30 bg-[#FAFAFA]/90 dark:bg-[#09090B]/90 backdrop-blur-md -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-6 mb-8 transition-all border-b border-zinc-200 dark:border-zinc-800">
         <ReportHeader 
           showFilters={showFilters} 
           setShowFilters={setShowFilters} 
@@ -125,8 +125,8 @@ export default function GlobalReportsModule() {
               </div>
               
               <div className="p-6 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
-                <Button variant="primary" className="w-full h-14 rounded-2xl font-black text-sm uppercase tracking-widest shadow-lg shadow-indigo-600/20" onClick={() => setShowFilters(false)}>
-                  Apply Filters
+                <Button variant="primary" className="w-full h-14 rounded-2xl font-black text-sm uppercase tracking-widest shadow-lg shadow-indigo-600/20 gap-2" onClick={() => setShowFilters(false)}>
+                  <Check className="w-5 h-5 text-indigo-200" /> APPLY SYSTEM FILTERS
                 </Button>
               </div>
             </motion.div>

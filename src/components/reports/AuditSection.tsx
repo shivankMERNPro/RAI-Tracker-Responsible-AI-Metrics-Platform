@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { FileOutput, ShieldCheck } from 'lucide-react';
+import { FileOutput, ShieldCheck, Download } from 'lucide-react';
 
 export function AuditSection() {
   return (
@@ -25,10 +25,10 @@ export function AuditSection() {
       </div>
 
       <Button 
-        className="w-full sm:w-fit bg-white text-indigo-600 hover:bg-zinc-100 font-black px-8 py-4 h-auto rounded-2xl border-transparent shadow-2xl mt-auto relative z-10 print:hidden transition-all active:scale-95 text-xs uppercase tracking-widest"
+        className="w-full sm:w-fit bg-white text-indigo-600 hover:bg-zinc-100 font-black px-8 py-4 h-auto rounded-2xl border-transparent shadow-2xl mt-auto relative z-10 print:hidden transition-all active:scale-95 text-xs uppercase tracking-widest gap-2"
         onClick={() => window.print()}
       >
-         GENERATE AUDIT PDF
+         <Download className="w-4 h-4" /> GENERATE AUDIT PDF
       </Button>
     </Card>
   );
