@@ -1,6 +1,15 @@
 # RAIT Tracker: Responsible AI Monitoring Platform
 > A production-grade dashboard for governing AI model metrics, ethics, and compliance.
 
+🛡️ **RAIT Tracker** is a production-grade dashboard for governing AI model metrics, ethics, and compliance.
+
+**[🌐 Live Production Demo](https://rai-tracker.vercel.app/)**
+
+<div style="margin: 1.5rem 0;">
+  <img src="https://img.shields.io/badge/Deployment-Vercel-black?style=for-the-badge&logo=vercel" alt="Deployed on Vercel" />
+  <img src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js" alt="Next.js 15" />
+</div>
+
 🛡️ **What is RAIT Tracker?**
 RAIT Tracker is a professional monitoring platform built for AI teams to track model performance, safety thresholds, and ethical compliance. It transforms complex data into actionable insights through an intuitive, high-performance interface.
 
