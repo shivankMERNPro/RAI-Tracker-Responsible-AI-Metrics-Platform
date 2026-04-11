@@ -91,9 +91,9 @@ export default function MetricsLibraryPage() {
         </div>
       </div>
 
-      <div className="flex flex-1 gap-8 items-start relative">
+      <div className="flex flex-1 gap-4 items-start relative">
         {/* Desktop Sidebar */}
-        <div className="hidden lg:block sticky top-24 w-64 shrink-0">
+        <div className="hidden lg:block sticky top-24 w-44 shrink-0">
           <div className="flex items-center gap-2 mb-6 text-zinc-900 dark:text-white font-bold">
             <SlidersHorizontal className="w-4 h-4" /> Filters
           </div>
