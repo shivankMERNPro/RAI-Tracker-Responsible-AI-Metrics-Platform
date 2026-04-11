@@ -4,15 +4,22 @@ import * as React from 'react';
 import { useMetrics } from '@/hooks/useMetrics';
 import { MetricDetailView } from '@/components/metrics/MetricDetailView';
 import { Button } from '@/components/ui/Button';
-import { ArrowLeft, Edit3, FileBarChart } from 'lucide-react';
+import { ArrowLeft, Edit3, FileBarChart, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export default function MetricDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
-  const { getMetric, isLoading } = useMetrics();
+  const { getMetric, isLoading, deleteMetric } = useMetrics();
   
   const resolvedParams = React.use(params);
   const metric = getMetric(resolvedParams.id);
+
+  const handleDelete = () => {
+    if (window.confirm('Are you sure you want to delete this metric? This action cannot be undone.')) {
+      deleteMetric(resolvedParams.id);
+      router.push('/');
+    }
+  };
 
   if (isLoading) {
     return (
@@ -71,6 +78,14 @@ export default function MetricDetailPage({ params }: { params: Promise<{ id: str
           </div>
           
           <div className="flex flex-row w-full md:w-auto gap-3 shrink-0">
+            <Button 
+              variant="outline" 
+              className="flex-1 md:flex-none h-12 md:h-14 px-5 rounded-2xl font-black text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-900/30 hover:bg-rose-50 dark:hover:bg-rose-500/10 shadow-sm transition-all active:scale-95 gap-2"
+              onClick={handleDelete}
+              title="Delete Metric"
+            >
+              <Trash2 className="w-5 h-5 opacity-70" />
+            </Button>
             <Button 
               variant="outline" 
               className="flex-1 md:flex-none h-12 md:h-14 px-6 rounded-2xl font-black text-xs uppercase tracking-widest border-zinc-200 dark:border-zinc-800 shadow-sm transition-all active:scale-95 gap-2"

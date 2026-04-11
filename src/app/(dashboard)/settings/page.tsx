@@ -101,7 +101,7 @@ export default function SettingsModule() {
               <div className="p-2 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl">
                 <Settings className="w-6 h-6 md:w-8 md:h-8" />
               </div>
-              <h1 className="text-xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase leading-tight">
+              <h1 className="text-xl md:text-4xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase leading-tight">
                 System <span className="text-indigo-600 dark:text-indigo-400">Settings</span>
               </h1>
             </div>
