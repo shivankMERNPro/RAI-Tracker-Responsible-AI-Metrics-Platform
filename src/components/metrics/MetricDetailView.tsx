@@ -6,14 +6,22 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui
 import { Badge } from '../ui/Badge';
 import { ThresholdIndicator } from './ThresholdIndicator';
 import { formatDate } from '@/lib/utils';
-import { Calendar, User, Database, Activity, AlertTriangle, ShieldCheck, Mail, Zap, Edit3, FileBarChart } from 'lucide-react';
+import { Calendar, User, Database, Activity, AlertTriangle, ShieldCheck, Mail, Zap, Edit3, FileBarChart, Trash2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Label } from '../ui/Label';
 import { useRouter } from 'next/navigation';
+import { useMetrics } from '@/hooks/useMetrics';
 
 export function MetricDetailView({ metric, hideHeader = false }: { metric: Metric, hideHeader?: boolean }) {
   const router = useRouter();
+  const { deleteMetric } = useMetrics();
 
+  const handleDelete = () => {
+    if (window.confirm('Are you sure you want to delete this metric? This action cannot be undone.')) {
+      deleteMetric(metric.id);
+      router.push('/');
+    }
+  };
   return (
     <div className="w-full space-y-6 px-4 md:px-0">
       {/* Header with Title and Actions - Hidden if provided from parent */}
@@ -34,6 +42,14 @@ export function MetricDetailView({ metric, hideHeader = false }: { metric: Metri
           </p>
         </div>
         <div className="flex flex-row md:flex-row w-full md:w-auto gap-3 shrink-0">
+          <Button 
+            variant="outline" 
+            className="flex-1 md:flex-none h-11 px-4 lg:px-5 rounded-xl font-bold gap-2 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-900/30 hover:bg-rose-50 dark:hover:bg-rose-500/10"
+            onClick={handleDelete}
+            title="Delete Metric"
+          >
+            <Trash2 className="w-4 h-4" />
+          </Button>
           <Button 
             variant="outline" 
             className="flex-1 md:flex-none h-11 px-6 rounded-xl font-bold gap-2"

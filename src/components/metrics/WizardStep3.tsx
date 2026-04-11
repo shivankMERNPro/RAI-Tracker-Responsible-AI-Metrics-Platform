@@ -107,6 +107,11 @@ export function WizardStep3({
               <Plus className="w-5 h-5" />
             </button>
           </div>
+          {errors.recipients && (
+            <p className="mt-[-0.5rem] mb-4 text-xs text-rose-500 font-bold animate-in fade-in slide-in-from-top-1">
+              {errors.recipients}
+            </p>
+          )}
           <div className="flex flex-wrap gap-2">
             {alertConfig.recipients.map((rec: string) => (
               <span key={rec} className="inline-flex items-center gap-2 pl-3 pr-2 py-2 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 rounded-xl text-sm font-bold border border-indigo-100 dark:border-indigo-500/10">

@@ -48,16 +48,30 @@ export function validateMetric(data: Partial<Metric>): Record<string, string> {
   if (!data.dataSource) errors.dataSource = 'Data source is required.';
   
   if (data.threshold) {
-    if (data.threshold.min === undefined || isNaN(data.threshold.min)) errors.min = 'Valid minimum threshold required.';
-    if (data.threshold.target === undefined || isNaN(data.threshold.target)) errors.target = 'Valid target threshold required.';
+    if (data.threshold.min === undefined || isNaN(data.threshold.min) || data.threshold.min < 0) {
+      errors.min = 'Minimum threshold must be a positive number.';
+    }
+    if (data.threshold.target === undefined || isNaN(data.threshold.target) || data.threshold.target < 0) {
+      errors.target = 'Target threshold must be a positive number.';
+    }
+    if (!data.threshold.unit?.trim()) errors.unit = 'Unit is required.';
+    else if (!/^[a-zA-Z0-9%$()\[\]\/\- ]+$/.test(data.threshold.unit)) {
+      errors.unit = 'Unit contains invalid characters (no commas allowed).';
+    }
   }
 
-  if (data.alertConfig?.recipients) {
+  if (!data.alertConfig?.recipients || data.alertConfig.recipients.length === 0) {
+    errors.recipients = 'At least one alert recipient is required.';
+  } else {
     const invalidEmails = data.alertConfig.recipients.filter(e => !isValidEmail(e));
     if (invalidEmails.length > 0) errors.recipients = 'One or more recipient emails are invalid.';
   }
 
-  if (data.owner && !isValidName(data.owner)) errors.owner = 'Owner name contains invalid characters.';
+  if (!data.owner?.trim()) {
+    errors.owner = 'Owner name is required.';
+  } else if (!isValidName(data.owner)) {
+    errors.owner = 'Owner name contains invalid characters (no special characters allowed).';
+  }
 
   return errors;
 }
