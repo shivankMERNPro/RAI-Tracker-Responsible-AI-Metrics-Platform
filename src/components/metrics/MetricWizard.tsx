@@ -135,7 +135,7 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
       </div>
 
       {/* Floating Action footer optimized for all screens */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 md:p-6 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-200 dark:border-zinc-800 flex justify-between items-center z-50">
+      <div className="fixed bottom-0 left-0 lg:left-64 right-0 p-4 md:p-6 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-200 dark:border-zinc-800 flex justify-between items-center z-50 transition-all duration-300">
         <div className="max-w-5xl mx-auto w-full flex justify-between items-center gap-4">
           <div className="min-w-[80px]">
             {currentStep > 1 && (
