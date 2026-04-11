@@ -130,7 +130,7 @@ export function MetricWizard({ initialData, metricId }: { initialData?: Partial<
               <div className="p-2 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl">
                 <Settings className="w-6 h-6" />
               </div>
-              <h1 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase whitespace-nowrap">
+              <h1 className="text-xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase leading-tight">
                 Metric <span className="text-indigo-600 dark:text-indigo-400">Configuration</span>
               </h1>
             </div>

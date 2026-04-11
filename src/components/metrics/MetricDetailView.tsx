@@ -26,7 +26,7 @@ export function MetricDetailView({ metric, hideHeader = false }: { metric: Metri
               {metric.status}
             </Badge>
           </div>
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-zinc-900 dark:text-white tracking-tighter mb-3 leading-tight truncate">
+          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black text-zinc-900 dark:text-white tracking-tighter mb-3 leading-tight truncate">
             {metric.name}
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 max-w-3xl text-base md:text-lg font-medium leading-relaxed">
